@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Courier - Tulcán 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        form {
+            padding: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-group .note {
+            font-size: 12px;
+            color: #666;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #2a5298;
+        }
+        .btn-clear {
+            background: #6c757d;
+        }
+        .btn-clear:hover {
+            background: #5a6268;
+        }
+        .mensaje {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .mensaje.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .mensaje.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #1e3c72;
+            color: white;
+        }
+        .resultados-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        hr {
+            margin: 20px 0;
+        }
+        /* Estilos para barras de progreso en estadísticas */
+        .progress-container {
+            margin: 10px 0;
+        }
+        .barra-progreso {
+            background: #eee;
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .barra {
+            background: #28a745;
+            height: 100%;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📦 Encuesta Courier – Tulcán 2026</h1>
+        <p>Servicio de carga liviana y última milla</p>
+        <p style="font-size:12px; margin-top:10px;">Encomiendas Ecuador S.A.S.</p>
+    </div>
+
+    <form id="encuestaForm">
+        <!-- ===== SECCIÓN A: DATOS GENERALES ===== -->
+        <div class="form-group">
+            <label>📌 1. ¿Cuál es su nombre completo?</label>
+            <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+        </div>
+
+        <div class="form-group">
+            <label>📧 2. Correo electrónico o teléfono</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com">
+            <div class="note">Opcional – solo para contacto</div>
+        </div>
+
+        <div class="form-group">
+            <label>🏢 3. ¿Cuál es su actividad principal?</label>
+            <select id="actividad" required>
+                <option value="">Seleccione una opción</option>
+                <option value="comerciante">Comerciante (local, tienda, almacén)</option>
+                <option value="empresa">Dueño de empresa / oficina</option>
+                <option value="ecommerce">Vendedor por e-commerce / redes sociales</option>
+                <option value="particular">Persona natural (envíos personales)</option>
+                <option value="estudiante">Estudiante</option>
+            </select>
+        </div>
+
+        <!-- ===== SECCIÓN B: FRECUENCIA DE ENVÍOS ===== -->
+        <div class="form-group">
+            <label>📤 4. ¿Realiza envíos de paquetes o documentos actualmente?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="realizaEnvios" value="si"> Sí</label>
+                <label><input type="radio" name="realizaEnvios" value="no"> No</label>
+            </div>
+        </div>
+
+        <div class="form-group" id="frecuenciaGroup" style="display:none;">
+            <label>📊 5. ¿Cuántos envíos realiza por SEMANA aproximadamente?</label>
+            <select id="frecuencia">
+                <option value="">Seleccione una opción</option>
+                <option value="5">1 – 5 envíos</option>
+                <option value="15">6 – 15 envíos</option>
+                <option value="30">16 – 30 envíos</option>
+                <option value="50">31 – 50 envíos</option>
+                <option value="75">Más de 50 envíos</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="tipoEnvioGroup" style="display:none;">
+            <label>📦 6. ¿Qué tipo de envíos realiza con más frecuencia?</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="tipo" value="documentos"> Documentos</label>
+                <label><input type="checkbox" name="tipo" value="pequeno"> Paquetes pequeños (&lt;2 kg)</label>
+                <label><input type="checkbox" name="tipo" value="mediano"> Paquetes medianos (2-10 kg)</label>
+                <label><input type="checkbox" name="tipo" value="grande"> Paquetes grandes (&gt;10 kg)</label>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN C: USO ACTUAL DE COURIERS ===== -->
+        <div class="form-group">
+            <label>🚚 7. ¿Qué empresa courier utiliza actualmente?</label>
+            <select id="competidor">
+                <option value="">Seleccione una opción</option>
+                <option value="servientrega">Servientrega</option>
+                <option value="laar">Laar Courier</option>
+                <option value="tramaco">Tramaco</option>
+                <option value="transporteCerón">Transporte Cerón</option>
+                <option value="otro">Otra empresa</option>
+                <option value="ninguno">No uso ninguno</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>💰 8. ¿Cuánto paga en PROMEDIO por cada envío?</label>
+            <select id="tarifaActual">
+                <option value="">Seleccione una opción</option>
+                <option value="2">$2 – $3</option>
+                <option value="4">$3 – $5</option>
+                <option value="6">$5 – $7</option>
+                <option value="8">Más de $7</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>⚠️ 9. ¿Qué problema principal tiene con su servicio actual?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="problema" value="costo"> Alto costo</label>
+                <label><input type="radio" name="problema" value="demora"> Demora en entregas</label>
+                <label><input type="radio" name="problema" value="cobertura"> Poca cobertura</label>
+                <label><input type="radio" name="problema" value="seguimiento"> No tiene seguimiento</label>
+                <label><input type="radio" name="problema" value="ninguno"> Ninguno</label>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN D: INTENCIÓN DE USO ===== -->
+        <div class="form-group">
+            <label>✅ 10. Si existiera un nuevo servicio courier local con:</label>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li>Entregas el mismo día (Tulcán urbano)</li>
+                <li>Precio desde $3.50 por envío</li>
+                <li>Seguimiento por WhatsApp</li>
+                <li>Seguro incluido</li>
+            </ul>
+            <label>¿Lo usaría?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="intencion" value="definitivamente"> Definitivamente sí</label>
+                <label><input type="radio" name="intencion" value="probablemente"> Probablemente sí</label>
+                <label><input type="radio" name="intencion" value="noSeguro"> No estoy seguro</label>
+                <label><input type="radio" name="intencion" value="probablementeNo"> Probablemente no</label>
+                <label><input type="radio" name="intencion" value="definitivamenteNo"> Definitivamente no</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>💵 11. ¿Cuánto estaría dispuesto a pagar por envío dentro de Tulcán?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="dispuestoPagar" value="2"> $2 – $3</label>
+                <label><input type="radio" name="dispuestoPagar" value="4"> $3 – $5</label>
+                <label><input type="radio" name="dispuestoPagar" value="6"> $5 – $7</label>
+                <label><input type="radio" name="dispuestoPagar" value="8"> Más de $7</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>💬 12. Comentarios o sugerencias</label>
+            <textarea id="comentarios" rows="3" placeholder="Escriba aquí..."></textarea>
+        </div>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <div class="actions">
+            <button type="submit">📩 Enviar Encuesta</button>
+            <button type="button" id="verResultadosBtn" style="background:#28a745;">📊 Ver Estadísticas</button>
+            <button type="button" id="exportarBtn" style="background:#f39c12;">📥 Exportar CSV</button>
+            <button type="button" id="limpiarBtn" class="btn-clear">🗑️ Limpiar Formulario</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <!-- Resultados en vivo -->
+    <div class="resultados-box" id="resultadosPanel">
+        <h3>📊 Resultados de la encuesta (en tiempo real)</h3>
+        <div id="estadisticas">
+            <p>Cargando estadísticas...</p>
+        </div>
+    </div>
+</div>
+
+<script src="database.js"></script>
+<script src="encuestas.js"></script>
+</body>
+</html>
